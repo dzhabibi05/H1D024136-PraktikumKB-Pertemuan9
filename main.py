@@ -97,9 +97,6 @@ def run_ga(jumlah_generasi, jumlah_populasi, prob_crossover, prob_mutasi, kapasi
     plt.xlabel('Generasi')
     plt.ylabel('Nilai Fitness')
     plt.legend()
-    plt.grid(True)
-    plt.show()
-    
     # Menampilkan barang yang terpilih dalam knapsack terbaik
     selected_items = [barang[i][0] for i in range(len(best_individu)) if best_individu[i] == 1]
     selected_value = hitung_fitness(best_individu, barang, kapasitas_tas)
@@ -109,6 +106,8 @@ def run_ga(jumlah_generasi, jumlah_populasi, prob_crossover, prob_mutasi, kapasi
     print("Barang Terpilih:")
     for item in selected_items:
         print(f"- {item}")
+
+    plt.show()
 
 # Menjalankan GA dengan parameter berikut
 run_ga(
