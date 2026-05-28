@@ -88,32 +88,35 @@ def run_ga(jumlah_generasi, jumlah_populasi, prob_crossover, prob_mutasi, kapasi
         x = [i+1]*len(all_fitness[i])
         y = all_fitness[i]
         plt.scatter(x, y, color='gray', alpha=0.1)
-        # Plot nilai fitness terbaik, terburuk, dan rata-rata
-        plt.plot(range(1, jumlah_generasi+1), best_fitness_list, color='blue', label='Fitness Tertinggi')
-        plt.plot(range(1, jumlah_generasi+1), worst_fitness_list, color='yellow', label='Fitness Terendah')
-        plt.plot(range(1, jumlah_generasi+1), avg_fitness_list, color='red', label='Fitness Rata-rata')
-        plt.title('Perkembangan Nilai Fitness')
-        plt.xlabel('Generasi')
-        plt.ylabel('Nilai Fitness')
-        plt.legend()
-        plt.grid(True)
-        plt.show()
-        # Menampilkan barang yang terpilih dalam knapsack terbaik
-        selected_items = [barang[i][0] for i in range(len(best_individu)) if best_individu[i] == 1]
-        selected_value = hitung_fitness(best_individu, barang, kapasitas_tas)
-        selected_weight = sum([barang[i][2] for i in range(len(best_individu)) if best_individu[i] == 1])
-        print(f"Nilai Fitness Terbaik: {selected_value}")
-        print(f"Total Bobot: {selected_weight}")
-        print("Barang Terpilih:")
-        for item in selected_items:
-            print(f"- {item}")
-            # Menjalankan GA dengan parameter berikut
-            run_ga(
-            jumlah_generasi=50,
-            jumlah_populasi=20,
-            prob_crossover=0.5,
-            prob_mutasi=0.1,
-            kapasitas_tas=50
-            )
+        
+    # Plot nilai fitness terbaik, terburuk, dan rata-rata
+    plt.plot(range(1, jumlah_generasi+1), best_fitness_list, color='blue', label='Fitness Tertinggi')
+    plt.plot(range(1, jumlah_generasi+1), worst_fitness_list, color='yellow', label='Fitness Terendah')
+    plt.plot(range(1, jumlah_generasi+1), avg_fitness_list, color='red', label='Fitness Rata-rata')
+    plt.title('Perkembangan Nilai Fitness')
+    plt.xlabel('Generasi')
+    plt.ylabel('Nilai Fitness')
+    plt.legend()
+    plt.grid(True)
+    plt.show()
+    
+    # Menampilkan barang yang terpilih dalam knapsack terbaik
+    selected_items = [barang[i][0] for i in range(len(best_individu)) if best_individu[i] == 1]
+    selected_value = hitung_fitness(best_individu, barang, kapasitas_tas)
+    selected_weight = sum([barang[i][2] for i in range(len(best_individu)) if best_individu[i] == 1])
+    print(f"Nilai Fitness Terbaik: {selected_value}")
+    print(f"Total Bobot: {selected_weight}")
+    print("Barang Terpilih:")
+    for item in selected_items:
+        print(f"- {item}")
+
+# Menjalankan GA dengan parameter berikut
+run_ga(
+    jumlah_generasi=50,
+    jumlah_populasi=20,
+    prob_crossover=0.5,
+    prob_mutasi=0.1,
+    kapasitas_tas=50
+)
 
 
